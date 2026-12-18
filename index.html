@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Virochan — About us, explore our games, and connect.">
+<title>Virochan — Play Beyond</title>
+<style>
+:root{
+  --black:#101318;--white:#fff;--navy:#142b55;--blue:#315da8;
+  --pale:#eef3fb;--line:#e4e8ef;--muted:#6c7280;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--white);color:var(--black);font-family:Inter,Arial,Helvetica,sans-serif}
+a{color:inherit;text-decoration:none}
+header{height:78px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:#fff}
+.brand{font-size:20px;font-weight:850;letter-spacing:.13em;color:var(--navy)}
+.brand-mark{display:inline-flex;align-items:center;justify-content:center;width:31px;height:31px;border-radius:9px;background:var(--navy);color:#fff;margin-right:9px;letter-spacing:0}
+nav{display:flex;gap:30px;font-size:13px;font-weight:650}
+nav a{transition:color .2s}nav a:hover{color:var(--blue)}
+.header-link{font-size:12px;font-weight:700;padding:11px 17px;border:1px solid var(--navy);border-radius:30px;color:var(--navy)}
+.hero{padding:80px 7% 75px;min-height:570px;display:grid;grid-template-columns:1.05fr .95fr;gap:6%;align-items:center;background:linear-gradient(135deg,#fff 55%,#f0f4fb)}
+.kicker{font-size:11px;font-weight:800;letter-spacing:.2em;color:var(--blue);margin:0 0 22px}
+h1{font-size:clamp(54px,7vw,88px);line-height:.98;letter-spacing:-.07em;margin:0;color:var(--black)}
+h1 span{color:var(--navy)}
+.hero-copy{font-size:16px;line-height:1.8;color:var(--muted);max-width:430px;margin:25px 0 30px}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:14px 20px;border-radius:30px;font-size:12px;font-weight:750}
+.btn-primary{background:var(--navy);color:white}.btn-secondary{border:1px solid #cbd4e2;color:var(--navy);background:white}
+.art{height:340px;max-width:450px;width:100%;justify-self:end;border-radius:22px;background:var(--navy);position:relative;overflow:hidden}
+.art::before{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:#fff;top:-75px;right:-55px;opacity:.97}
+.art::after{content:"";position:absolute;width:205px;height:205px;border-radius:50%;background:#4775c4;bottom:-65px;left:-50px}
+.art-square{position:absolute;width:145px;height:145px;background:#fff;border:15px solid #315da8;border-radius:20px;transform:rotate(15deg);left:35%;top:28%;z-index:2}
+.art-caption{position:absolute;bottom:22px;right:22px;color:white;font-size:10px;letter-spacing:.2em;font-weight:800;z-index:3}
+.section{padding:82px 7%}
+.section-top{display:flex;justify-content:space-between;align-items:end;gap:30px}
+.section-label{font-size:11px;letter-spacing:.2em;font-weight:800;color:var(--blue);margin:0 0 15px}
+h2{font-size:clamp(34px,4.5vw,54px);letter-spacing:-.055em;line-height:1.05;margin:0;color:var(--navy)}
+.about{background:#f7f9fc}
+.about-text{max-width:610px;color:var(--muted);font-size:15px;line-height:1.9;margin:22px 0 0}
+.games{background:white}
+.game-card{margin-top:35px;padding:34px 36px;border:1px solid var(--line);border-radius:20px;display:flex;justify-content:space-between;align-items:center;gap:25px;background:linear-gradient(110deg,#fff,#f4f7fc)}
+.game-title{font-size:clamp(30px,4vw,45px);font-weight:850;letter-spacing:-.04em;color:var(--navy);margin:0}
+.coming{display:inline-block;margin-top:13px;padding:8px 12px;border-radius:30px;background:#e7edf8;color:var(--blue);font-size:10px;font-weight:850;letter-spacing:.15em}
+.game-note{font-size:13px;color:var(--muted);line-height:1.7;max-width:270px}
+.connect{background:var(--navy);color:white}
+.connect h2{color:white}.connect .section-label{color:#a9c5ff}
+.connect-intro{font-size:14px;line-height:1.8;color:#d2dced;max-width:480px;margin:20px 0 30px}
+.socials{display:flex;gap:13px;flex-wrap:wrap}
+.social{min-width:155px;display:flex;justify-content:space-between;align-items:center;padding:15px 18px;border:1px solid #53698e;border-radius:13px;color:white;font-size:13px;font-weight:700;transition:background .2s}
+.social:hover{background:#234477}.social span{color:#b9d0ff;font-size:17px}
+footer{padding:23px 7%;display:flex;justify-content:space-between;align-items:center;gap:18px;background:#0d1d39;color:#c8d2e3;font-size:11px}
+.footer-brand{font-weight:850;letter-spacing:.13em;color:white}
+@media(max-width:760px){
+ header{height:68px;padding:0 5%}.brand{font-size:16px}nav{gap:13px;font-size:11px}.header-link{display:none}
+ .hero{padding:55px 6% 48px;grid-template-columns:1fr;gap:34px;min-height:auto}.hero h1{font-size:58px}.hero-copy{font-size:14px;margin:20px 0 25px}.art{height:255px;justify-self:center}.art::before{width:190px;height:190px}.art-square{width:120px;height:120px}
+ .section{padding:58px 6%}.section-top{display:block}.game-card{padding:25px 22px;display:block}.game-note{margin-top:18px}.social{flex:1;min-width:135px}
+ footer{padding:22px 6%;flex-wrap:wrap}footer span{width:100%}
+}
+@media(max-width:390px){nav{gap:9px}.brand{font-size:14px}.brand-mark{width:27px;height:27px;margin-right:6px}.hero h1{font-size:50px}}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="#home"><span class="brand-mark">V</span>VIROCHAN</a>
+  <nav aria-label="Main navigation">
+    <a href="#home">Home</a>
+    <a href="#about">About us</a>
+    <a href="#games">Explore</a>
+    <a href="#connect">Connect</a>
+  </nav>
+  <a class="header-link" href="#connect">Say hello ↗</a>
+</header>
+<main>
+  <section class="hero" id="home">
+    <div>
+      <p class="kicker">WELCOME TO VIROCHAN</p>
+      <h1>Ideas made<br><span>playful.</span></h1>
+      <p class="hero-copy">A little curiosity. A lot of imagination. Welcome to Virochan.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#games">Explore our games ↗</a>
+        <a class="btn btn-secondary" href="#about">About us</a>
+      </div>
+    </div>
+    <div class="art" aria-hidden="true"><div class="art-square"></div><div class="art-caption">VIROCHAN · PLAYFUL BY DESIGN</div></div>
+  </section>
+
+  <section class="section about" id="about">
+    <div class="section-top">
+      <div><p class="section-label">01 / ABOUT US</p><h2>Who we are.</h2></div>
+    </div>
+    <p class="about-text">Virochan is driven by imagination, thoughtful design, and the joy of discovery. We believe great experiences bring people together—and we’re here to create just that.</p>
+  </section>
+
+  <section class="section games" id="games">
+    <p class="section-label">02 / EXPLORE</p>
+    <h2>Explore our games.</h2>
+    <div class="game-card">
+      <div><p class="game-title">CAPTOR 2</p><span class="coming">COMING SOON</span></div>
+      <p class="game-note">Something exciting is in the works.<br>Stay tuned.</p>
+    </div>
+  </section>
+
+  <section class="section connect" id="connect">
+    <p class="section-label">03 / CONNECT WITH US</p>
+    <h2>Let’s stay<br>connected.</h2>
+    <p class="connect-intro">Have a question, an idea, or just want to say hello? Find us through any of these channels.</p>
+    <div class="socials">
+      <a class="social" href="mailto:hello@virochan.com">Email <span>↗</span></a>
+      <a class="social" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram <span>↗</span></a>
+      <a class="social" href="https://wa.me/" target="_blank" rel="noopener noreferrer">WhatsApp <span>↗</span></a>
+    </div>
+  </section>
+</main>
+<footer><a class="footer-brand" href="#home">VIROCHAN</a><span>© 2026 Virochan. All rights reserved.</span><span>Made with imagination.</span></footer>
+</body>
+</html>
