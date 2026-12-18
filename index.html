@@ -1,118 +1,192 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Virochan — About us, explore our games, and connect.">
-<title>Virochan — Play Beyond</title>
-<style>
-:root{
-  --black:#101318;--white:#fff;--navy:#142b55;--blue:#315da8;
-  --pale:#eef3fb;--line:#e4e8ef;--muted:#6c7280;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--white);color:var(--black);font-family:Inter,Arial,Helvetica,sans-serif}
-a{color:inherit;text-decoration:none}
-header{height:78px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:#fff}
-.brand{font-size:20px;font-weight:850;letter-spacing:.13em;color:var(--navy)}
-.brand-mark{display:inline-flex;align-items:center;justify-content:center;width:31px;height:31px;border-radius:9px;background:var(--navy);color:#fff;margin-right:9px;letter-spacing:0}
-nav{display:flex;gap:30px;font-size:13px;font-weight:650}
-nav a{transition:color .2s}nav a:hover{color:var(--blue)}
-.header-link{font-size:12px;font-weight:700;padding:11px 17px;border:1px solid var(--navy);border-radius:30px;color:var(--navy)}
-.hero{padding:80px 7% 75px;min-height:570px;display:grid;grid-template-columns:1.05fr .95fr;gap:6%;align-items:center;background:linear-gradient(135deg,#fff 55%,#f0f4fb)}
-.kicker{font-size:11px;font-weight:800;letter-spacing:.2em;color:var(--blue);margin:0 0 22px}
-h1{font-size:clamp(54px,7vw,88px);line-height:.98;letter-spacing:-.07em;margin:0;color:var(--black)}
-h1 span{color:var(--navy)}
-.hero-copy{font-size:16px;line-height:1.8;color:var(--muted);max-width:430px;margin:25px 0 30px}
-.actions{display:flex;gap:12px;flex-wrap:wrap}
-.btn{display:inline-block;padding:14px 20px;border-radius:30px;font-size:12px;font-weight:750}
-.btn-primary{background:var(--navy);color:white}.btn-secondary{border:1px solid #cbd4e2;color:var(--navy);background:white}
-.art{height:340px;max-width:450px;width:100%;justify-self:end;border-radius:22px;background:var(--navy);position:relative;overflow:hidden}
-.art::before{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:#fff;top:-75px;right:-55px;opacity:.97}
-.art::after{content:"";position:absolute;width:205px;height:205px;border-radius:50%;background:#4775c4;bottom:-65px;left:-50px}
-.art-square{position:absolute;width:145px;height:145px;background:#fff;border:15px solid #315da8;border-radius:20px;transform:rotate(15deg);left:35%;top:28%;z-index:2}
-.art-caption{position:absolute;bottom:22px;right:22px;color:white;font-size:10px;letter-spacing:.2em;font-weight:800;z-index:3}
-.section{padding:82px 7%}
-.section-top{display:flex;justify-content:space-between;align-items:end;gap:30px}
-.section-label{font-size:11px;letter-spacing:.2em;font-weight:800;color:var(--blue);margin:0 0 15px}
-h2{font-size:clamp(34px,4.5vw,54px);letter-spacing:-.055em;line-height:1.05;margin:0;color:var(--navy)}
-.about{background:#f7f9fc}
-.about-text{max-width:610px;color:var(--muted);font-size:15px;line-height:1.9;margin:22px 0 0}
-.games{background:white}
-.game-card{margin-top:35px;padding:34px 36px;border:1px solid var(--line);border-radius:20px;display:flex;justify-content:space-between;align-items:center;gap:25px;background:linear-gradient(110deg,#fff,#f4f7fc)}
-.game-title{font-size:clamp(30px,4vw,45px);font-weight:850;letter-spacing:-.04em;color:var(--navy);margin:0}
-.coming{display:inline-block;margin-top:13px;padding:8px 12px;border-radius:30px;background:#e7edf8;color:var(--blue);font-size:10px;font-weight:850;letter-spacing:.15em}
-.game-note{font-size:13px;color:var(--muted);line-height:1.7;max-width:270px}
-.connect{background:var(--navy);color:white}
-.connect h2{color:white}.connect .section-label{color:#a9c5ff}
-.connect-intro{font-size:14px;line-height:1.8;color:#d2dced;max-width:480px;margin:20px 0 30px}
-.socials{display:flex;gap:13px;flex-wrap:wrap}
-.social{min-width:155px;display:flex;justify-content:space-between;align-items:center;padding:15px 18px;border:1px solid #53698e;border-radius:13px;color:white;font-size:13px;font-weight:700;transition:background .2s}
-.social:hover{background:#234477}.social span{color:#b9d0ff;font-size:17px}
-footer{padding:23px 7%;display:flex;justify-content:space-between;align-items:center;gap:18px;background:#0d1d39;color:#c8d2e3;font-size:11px}
-.footer-brand{font-weight:850;letter-spacing:.13em;color:white}
-@media(max-width:760px){
- header{height:68px;padding:0 5%}.brand{font-size:16px}nav{gap:13px;font-size:11px}.header-link{display:none}
- .hero{padding:55px 6% 48px;grid-template-columns:1fr;gap:34px;min-height:auto}.hero h1{font-size:58px}.hero-copy{font-size:14px;margin:20px 0 25px}.art{height:255px;justify-self:center}.art::before{width:190px;height:190px}.art-square{width:120px;height:120px}
- .section{padding:58px 6%}.section-top{display:block}.game-card{padding:25px 22px;display:block}.game-note{margin-top:18px}.social{flex:1;min-width:135px}
- footer{padding:22px 6%;flex-wrap:wrap}footer span{width:100%}
-}
-@media(max-width:390px){nav{gap:9px}.brand{font-size:14px}.brand-mark{width:27px;height:27px;margin-right:6px}.hero h1{font-size:50px}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f3ed">
+  <title>Virochan — Play Beyond</title>
+  <meta name="description" content="Virochan creates thoughtful games that spark strategy, fun, and connection. CAPTOR 2 — coming soon.">
+  <style>
+    :root{
+      --cream:#f8f3ed; --cream-card:#fbf6ef; --navy:#09264a; --ink:#111319;
+      --gold:#d7a33a; --muted:#4d4c55; --red:#d9363e; --green:#3d9a4b; --blue:#267bc1;
+      --line:rgba(9,38,74,.18);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,Arial,Helvetica,sans-serif}
+    a{color:inherit;text-decoration:none}
+    .wrap{width:min(1320px,calc(100% - 64px));margin-inline:auto}
+    header{height:92px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{font-size:clamp(25px,3vw,38px);letter-spacing:.09em;font-weight:400;white-space:nowrap}
+    .brand .o{position:relative;display:inline-block}
+    .brand .o:before{content:"";position:absolute;left:10%;right:10%;height:2px;border-top:2px solid currentColor;border-radius:50%;top:-7px}
+    nav{display:flex;align-items:center;gap:clamp(22px,4vw,58px);font-size:17px}
+    nav a{transition:opacity .2s} nav a:hover{opacity:.65}
+    .connect-pill{background:#111;color:#fff;padding:15px 25px;border-radius:999px}
+    .hero{text-align:center;position:relative;padding:48px 0 40px;overflow:hidden}
+    .eyebrow{display:flex;align-items:center;justify-content:center;gap:22px;font-size:14px;letter-spacing:.28em;font-weight:700;color:var(--navy);margin-bottom:16px}
+    .eyebrow:before,.eyebrow:after{content:"";width:66px;height:1px;background:#8c8074}
+    h1{font-size:clamp(42px,6vw,78px);letter-spacing:-.045em;line-height:1.02;margin:0;font-weight:750}
+    .subhead{font-size:clamp(17px,2vw,25px);color:var(--muted);margin:18px 0 0}
+    .float-disc{position:absolute;border-radius:50%;width:68px;height:68px;box-shadow:0 18px 24px #0002,inset -5px -7px 0 #0001,inset 3px 4px 0 #ffffff50}
+    .float-red{background:var(--red);left:7%;top:36px;transform:rotate(-18deg)}
+    .float-green{background:var(--green);left:11%;top:185px;transform:rotate(20deg)}
+    .float-blue{background:var(--blue);right:7%;top:135px;transform:rotate(-25deg)}
+    .product-card{position:relative;display:grid;grid-template-columns:1.05fr 1px .95fr;align-items:center;gap:clamp(24px,4vw,60px);background:linear-gradient(135deg,#f5ece2,#fcf7f1 62%,#f5ece2);border:1px solid #fff;border-radius:42px;padding:clamp(26px,4vw,54px);box-shadow:0 18px 40px #1a23300a;overflow:hidden}
+    .product-card:after{content:"";position:absolute;width:250px;height:250px;border:34px solid #eadfd2;border-radius:50%;right:-170px;bottom:-170px;pointer-events:none}
+    .product-visual{min-width:0}
+    .product-visual svg{display:block;width:100%;height:auto;max-height:450px}
+    .divider{height:100%;min-height:300px;background:linear-gradient(#d8b16b,#b28b50);opacity:.8}
+    .product-copy{text-align:left;position:relative;z-index:1}
+    .coming{display:inline-flex;align-items:center;gap:12px;border:1px solid #e4cda9;background:#f4e6d4;border-radius:999px;padding:12px 22px;font-size:13px;letter-spacing:.18em;font-weight:700}
+    .clock{font-size:20px;letter-spacing:0}
+    .product-copy h2{font-size:clamp(42px,5.5vw,82px);line-height:1;margin:24px 0 14px;letter-spacing:-.035em;color:var(--navy);white-space:nowrap}
+    .product-copy h2 span{color:var(--gold)}
+    .gold-rule{width:92px;height:5px;border-radius:9px;background:var(--gold);margin:0 0 24px}
+    .product-copy p{font-size:clamp(17px,1.8vw,24px);line-height:1.48;color:#343541;margin:0 0 28px;max-width:470px}
+    .outline-button{display:inline-flex;align-items:center;gap:18px;border:1.5px solid var(--navy);border-radius:999px;padding:14px 24px;font-size:18px;transition:background .2s,color .2s}
+    .outline-button:hover{background:var(--navy);color:white}
+    section{scroll-margin-top:24px}
+    .lower{padding:80px 0 30px}
+    .lower-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+    .panel{border:1px solid #e9e0d7;border-radius:28px;padding:34px;background:#fbf7f2}
+    .panel .label{font-size:12px;letter-spacing:.22em;color:var(--navy);font-weight:700}
+    .panel h2{font-size:clamp(28px,3vw,42px);letter-spacing:-.03em;margin:14px 0}
+    .panel p{color:var(--muted);font-size:17px;line-height:1.6;margin:0}
+    .contact-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+    .contact-links a{border:1px solid var(--line);border-radius:999px;padding:10px 15px;font-size:15px}
+    footer{padding:28px 0 38px;display:flex;justify-content:space-between;gap:20px;color:#777;font-size:13px}
+    @media(max-width:800px){
+      .wrap{width:min(100% - 32px,600px)}
+      header{height:76px}
+      nav{gap:16px;font-size:14px}
+      .connect-pill{padding:11px 15px}
+      .hero{padding:45px 0 28px}
+      .float-disc{width:42px;height:42px}
+      .float-red{left:2%;top:18px}.float-green{left:5%;top:150px}.float-blue{right:3%;top:100px}
+      .subhead{max-width:440px;margin:14px auto 0}
+      .product-card{grid-template-columns:1fr;gap:22px;border-radius:28px;padding:22px}
+      .product-visual svg{max-height:330px}
+      .divider{height:1px;min-height:0;width:100%}
+      .product-copy{text-align:center}
+      .product-copy h2{font-size:clamp(44px,12vw,66px);white-space:normal;margin:18px 0 12px}
+      .gold-rule{margin:0 auto 18px}
+      .product-copy p{margin:0 auto 22px}
+      .lower{padding-top:42px}
+      .lower-grid{grid-template-columns:1fr}
+      .panel{padding:26px}
+      footer{padding-top:24px}
+    }
+    @media(max-width:430px){
+      .brand{font-size:22px;letter-spacing:.07em}
+      nav{gap:11px;font-size:12px}
+      .connect-pill{padding:10px 12px}
+      .eyebrow{font-size:11px;gap:12px}
+      .eyebrow:before,.eyebrow:after{width:38px}
+      h1{font-size:42px}
+      .float-disc{width:34px;height:34px}
+      .product-visual svg{max-height:270px}
+    }
+  </style>
 </head>
 <body>
-<header>
-  <a class="brand" href="#home"><span class="brand-mark">V</span>VIROCHAN</a>
-  <nav aria-label="Main navigation">
-    <a href="#home">Home</a>
-    <a href="#about">About us</a>
-    <a href="#games">Explore</a>
-    <a href="#connect">Connect</a>
-  </nav>
-  <a class="header-link" href="#connect">Say hello ↗</a>
-</header>
-<main>
-  <section class="hero" id="home">
-    <div>
-      <p class="kicker">WELCOME TO VIROCHAN</p>
-      <h1>Ideas made<br><span>playful.</span></h1>
-      <p class="hero-copy">A little curiosity. A lot of imagination. Welcome to Virochan.</p>
-      <div class="actions">
-        <a class="btn btn-primary" href="#games">Explore our games ↗</a>
-        <a class="btn btn-secondary" href="#about">About us</a>
+  <header class="wrap">
+    <a class="brand" href="#home" aria-label="Virochan home">VIR<span class="o">O</span>CHAN</a>
+    <nav aria-label="Main navigation">
+      <a href="#about">About</a>
+      <a href="#explore">Explore</a>
+      <a class="connect-pill" href="#connect">Connect <span aria-hidden="true">→</span></a>
+    </nav>
+  </header>
+
+  <main id="home">
+    <section class="hero wrap" id="explore">
+      <span class="float-disc float-red" aria-hidden="true"></span>
+      <span class="float-disc float-green" aria-hidden="true"></span>
+      <span class="float-disc float-blue" aria-hidden="true"></span>
+      <div class="eyebrow">OUR GAMES</div>
+      <h1>Explore Our Games</h1>
+      <p class="subhead">Thoughtful games that spark strategy, fun, and connection.</p>
+    </section>
+
+    <section class="product-card wrap" aria-labelledby="captor-title">
+      <div class="product-visual">
+        <!-- Original vector illustration: all game pieces are circular discs only. -->
+        <svg viewBox="0 0 620 470" role="img" aria-label="Navy and gold CAPTOR II box and board with round red, green and blue discs">
+          <defs>
+            <linearGradient id="boxBlue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#123e70"/><stop offset="1" stop-color="#061d3c"/></linearGradient>
+            <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#f7d77d"/><stop offset=".5" stop-color="#c88b21"/><stop offset="1" stop-color="#f4c95d"/></linearGradient>
+            <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="9" stdDeviation="8" flood-color="#0b1e36" flood-opacity=".22"/></filter>
+          </defs>
+          <!-- box body -->
+          <g filter="url(#shadow)">
+            <path d="M115 40 L150 20 L510 45 L510 350 L150 380 L115 360 Z" fill="#041a35"/>
+            <rect x="145" y="28" width="365" height="330" rx="10" fill="url(#boxBlue)" stroke="url(#gold)" stroke-width="4"/>
+            <rect x="158" y="41" width="339" height="304" rx="6" fill="none" stroke="#d9a83d" stroke-width="1.5"/>
+            <!-- decorative board pattern, outline symbols only are visual motifs, not game pieces -->
+            <g fill="none" stroke="#6280a6" stroke-width="2.4" opacity=".48">
+              <circle cx="200" cy="85" r="15"/><circle cx="280" cy="85" r="15"/><circle cx="360" cy="85" r="15"/><circle cx="440" cy="85" r="15"/>
+              <circle cx="200" cy="145" r="15"/><circle cx="280" cy="145" r="15"/><circle cx="360" cy="145" r="15"/><circle cx="440" cy="145" r="15"/>
+              <circle cx="200" cy="205" r="15"/><circle cx="280" cy="205" r="15"/><circle cx="360" cy="205" r="15"/><circle cx="440" cy="205" r="15"/>
+              <circle cx="200" cy="265" r="15"/><circle cx="280" cy="265" r="15"/><circle cx="360" cy="265" r="15"/><circle cx="440" cy="265" r="15"/>
+            </g>
+            <path d="M270 175 L385 175 L385 225 L270 225 Z" fill="#f8f0df" stroke="url(#gold)" stroke-width="4"/>
+            <text x="327" y="207" text-anchor="middle" font-size="27" font-weight="800" fill="#09264a">CAPTOR II</text>
+            <text x="327" y="300" text-anchor="middle" font-size="18" letter-spacing="4" font-weight="700" fill="#f5d77e">VIROCHAN</text>
+          </g>
+          <!-- board laid in perspective -->
+          <g filter="url(#shadow)">
+            <path d="M20 365 L330 325 L560 415 L250 455 Z" fill="url(#boxBlue)" stroke="url(#gold)" stroke-width="4"/>
+            <path d="M42 368 L330 337 L535 414 L250 444 Z" fill="#f7efe2" stroke="#d5a13a" stroke-width="2"/>
+            <g stroke="#b9a88f" stroke-width="1">
+              <path d="M78 364 L286 438 M115 360 L323 433 M152 356 L360 428 M189 352 L397 423 M226 348 L434 418 M263 344 L471 413"/>
+              <path d="M42 368 L535 414 M94 382 L484 400 M146 396 L433 386 M198 410 L382 372 M250 444 L330 337"/>
+            </g>
+            <!-- Only circular red, green, blue playing discs -->
+            <g stroke="#ffffff55" stroke-width="1.4">
+              <circle cx="160" cy="390" r="10" fill="#d9363e"/><circle cx="280" cy="380" r="10" fill="#3d9a4b"/><circle cx="390" cy="399" r="10" fill="#267bc1"/>
+              <circle cx="240" cy="418" r="10" fill="#267bc1"/><circle cx="350" cy="410" r="10" fill="#d9363e"/><circle cx="440" cy="390" r="10" fill="#3d9a4b"/>
+            </g>
+          </g>
+          <!-- round discs beside board -->
+          <g filter="url(#shadow)">
+            <ellipse cx="470" cy="375" rx="34" ry="14" fill="#a9272d"/><circle cx="470" cy="365" r="34" fill="#d9363e" stroke="#f47a7e" stroke-width="2"/>
+            <ellipse cx="530" cy="350" rx="31" ry="13" fill="#277039"/><circle cx="530" cy="340" r="31" fill="#3d9a4b" stroke="#80c786" stroke-width="2"/>
+            <ellipse cx="570" cy="315" rx="29" ry="12" fill="#15558a"/><circle cx="570" cy="305" r="29" fill="#267bc1" stroke="#78b7e9" stroke-width="2"/>
+          </g>
+        </svg>
       </div>
-    </div>
-    <div class="art" aria-hidden="true"><div class="art-square"></div><div class="art-caption">VIROCHAN · PLAYFUL BY DESIGN</div></div>
-  </section>
+      <div class="divider" aria-hidden="true"></div>
+      <div class="product-copy">
+        <div class="coming"><span class="clock" aria-hidden="true">◷</span> COMING SOON</div>
+        <h2 id="captor-title">CAPTOR <span>2</span></h2>
+        <div class="gold-rule"></div>
+        <p>A smarter, deeper game of moves, captures, and clever plans.</p>
+        <a class="outline-button" href="#connect">Stay Tuned <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
 
-  <section class="section about" id="about">
-    <div class="section-top">
-      <div><p class="section-label">01 / ABOUT US</p><h2>Who we are.</h2></div>
-    </div>
-    <p class="about-text">Virochan is driven by imagination, thoughtful design, and the joy of discovery. We believe great experiences bring people together—and we’re here to create just that.</p>
-  </section>
-
-  <section class="section games" id="games">
-    <p class="section-label">02 / EXPLORE</p>
-    <h2>Explore our games.</h2>
-    <div class="game-card">
-      <div><p class="game-title">CAPTOR 2</p><span class="coming">COMING SOON</span></div>
-      <p class="game-note">Something exciting is in the works.<br>Stay tuned.</p>
-    </div>
-  </section>
-
-  <section class="section connect" id="connect">
-    <p class="section-label">03 / CONNECT WITH US</p>
-    <h2>Let’s stay<br>connected.</h2>
-    <p class="connect-intro">Have a question, an idea, or just want to say hello? Find us through any of these channels.</p>
-    <div class="socials">
-      <a class="social" href="mailto:hello@virochan.com">Email <span>↗</span></a>
-      <a class="social" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram <span>↗</span></a>
-      <a class="social" href="https://wa.me/" target="_blank" rel="noopener noreferrer">WhatsApp <span>↗</span></a>
-    </div>
-  </section>
-</main>
-<footer><a class="footer-brand" href="#home">VIROCHAN</a><span>© 2026 Virochan. All rights reserved.</span><span>Made with imagination.</span></footer>
+    <section class="lower wrap">
+      <div class="lower-grid">
+        <article class="panel" id="about">
+          <div class="label">ABOUT VIROCHAN</div>
+          <h2>Play beyond the ordinary.</h2>
+          <p>We believe a great game brings people together, invites clever thinking, and makes time spent together more memorable. Virochan is here to make play thoughtful, joyful, and engaging.</p>
+        </article>
+        <article class="panel" id="connect">
+          <div class="label">CONNECT WITH US</div>
+          <h2>Say hello.</h2>
+          <p>Questions, ideas, or just want to keep in touch? We’d love to hear from you.</p>
+          <div class="contact-links">
+            <a href="mailto:hello@virochan.com">Email</a>
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a href="https://wa.me/" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><span>© <span id="year">2026</span> Virochan</span><span>Play Beyond.</span></footer>
 </body>
 </html>
